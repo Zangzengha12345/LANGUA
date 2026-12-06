@@ -23,3 +23,7 @@ Nyisd meg a terminált a mappában, és futtasd sorban ezt a három parancsot:
 
 A helyi kódod erőszakos feltöltéséhez a GitHubon lévő módosítások felülírásával 
 a git push --force (vagy biztonságosabb verzióban a git push --force-with-lease) parancsot kell használnod.
+
+git add .
+git commit -m "x.y update"
+git push -u origin main
