@@ -1,0 +1,207 @@
+A kódod alapján hozzáadom a kínai (Zhuyin / Bopomofo) támogatást, és megmondom, mit kell telepítened offline kínai TTS-hez. Először ellenőrzöm a legjobb offline Piper/VOICEVOX-kompatibilis kínai hangmodelleket.
+
+**Offline kínai TTS (Piper – ugyanaz a rendszer, amit már használsz)**
+
+A legjobb és legegyszerűbb megoldás a meglévő Piper-hez:
+
+1. Töltsd le valamelyik kínai hangmodellt a `VOICE_DIR`-be (`%LOCALAPPDATA%\LANGUA\voices`):
+
+**Ajánlott modellek** (medium minőség, női hang, ~60–100 MB):
+- `zh_CN-huayan-medium.onnx` + `.onnx.json`  
+  (legnépszerűbb, stabil)
+- `zh_CN-chaowen-medium.onnx` + `.onnx.json`
+- vagy `zh_CN-xiaoya-medium` / AISHELL-3 multi-speaker változatok
+
+**Letöltés (példa):**
+```bash
+# Hugging Face-ről (vagy böngészőből)
+# https://huggingface.co/rhasspy/piper-voices/tree/main/zh/zh_CN/huayan/medium
+```
+
+Vagy parancssorból:
+```bash
+python -m piper.download_voices zh_CN-huayan-medium
+```
+(majd másold a fájlokat a `VOICE_DIR`-be)
+
+2. A kódban add hozzá a VOICE_MODELS-hoz:
+```python
+"zh": VOICE_DIR / "zh_CN-huayan-medium.onnx",   # vagy chaowen
+```
+
+Ezután a `"zh"` voice-szal ugyanúgy fog működni, mint a `hu` / `ru` / `en`.
+
+---
+
+### Zhuyin (注音 / Bopomofo) integráció a kódodhoz
+
+Íme a szükséges új konstansok és mapping-ek a te stílusodban (a listád alapján):
+
+```python
+# Új módok
+MODE_HUNGARIAN_TO_CHINESE = "Magyar → Kínai (Zhuyin)"
+MODE_CHINESE_TO_HUNGARIAN = "Kínai → Magyar"
+MODE_ENGLISH_TO_CHINESE = "Angol → Kínai"
+MODE_CHINESE_TO_ENGLISH = "Kínai → Angol"
+MODE_RUSSIAN_TO_CHINESE = "Orosz → Kínai"
+MODE_CHINESE_TO_RUSSIAN = "Kínai → Orosz"
+
+# Add hozzá a MODES tuple-hoz
+# ... meglévő módok után ...
+MODE_HUNGARIAN_TO_CHINESE,
+MODE_CHINESE_TO_HUNGARIAN,
+MODE_ENGLISH_TO_CHINESE,
+MODE_CHINESE_TO_ENGLISH,
+MODE_RUSSIAN_TO_CHINESE,
+MODE_CHINESE_TO_RUSSIAN,
+
+CHINESE_SPEECH_MODES = (
+    MODE_HUNGARIAN_TO_CHINESE,
+    MODE_CHINESE_TO_HUNGARIAN,
+    MODE_ENGLISH_TO_CHINESE,
+    MODE_CHINESE_TO_ENGLISH,
+    MODE_RUSSIAN_TO_CHINESE,
+    MODE_CHINESE_TO_RUSSIAN,
+)
+
+# Billentyűzet layout (Zhuyin)
+ZHUYIN_KEYS = [
+    ["ㄅ", "ㄆ", "ㄇ", "ㄈ", "ㄉ", "ㄊ", "ㄋ", "ㄌ"],
+    ["ㄍ", "ㄎ", "ㄏ", "ㄐ", "ㄑ", "ㄒ"],
+    ["ㄓ", "ㄔ", "ㄕ", "ㄖ", "ㄗ", "ㄘ", "ㄙ"],
+    ["ㄚ", "ㄛ", "ㄜ", "ㄝ", "ㄞ", "ㄟ", "ㄠ", "ㄡ"],
+    ["ㄢ", "ㄣ", "ㄤ", "ㄥ", "ㄦ", "ㄧ", "ㄨ", "ㄩ"],
+    ["SPACE", "BACKSPACE"],
+]
+
+# Magyar → Zhuyin (a listád alapján, közelítő)
+HUNGARIAN_TO_ZHUYIN = {
+    "b": "ㄅ", "p": "ㄆ", "m": "ㄇ", "f": "ㄈ",
+    "d": "ㄉ", "t": "ㄊ", "n": "ㄋ", "l": "ㄌ",
+    "g": "ㄍ", "k": "ㄎ", "h": "ㄏ",
+    "j": "ㄐ", "cs": "ㄐ",          # közelítés
+    "q": "ㄑ",
+    "x": "ㄒ", "hsz": "ㄒ",
+    "zs": "ㄓ", "zh": "ㄓ",
+    "ch": "ㄔ", "cs": "ㄔ",
+    "s": "ㄕ", "sh": "ㄕ",
+    "r": "ㄖ",
+    "c": "ㄗ", "z": "ㄗ",
+    "cʰ": "ㄘ",
+    "sz": "ㄙ",
+    "a": "ㄚ", "á": "ㄚ",
+    "o": "ㄛ", "ó": "ㄛ",
+    "ö": "ㄜ", "e": "ㄜ",
+    "ê": "ㄝ", "é": "ㄝ",
+    "áj": "ㄞ", "ai": "ㄞ",
+    "ej": "ㄟ", "ei": "ㄟ",
+    "au": "ㄠ", "ao": "ㄠ",
+    "ou": "ㄡ",
+    "an": "ㄢ",
+    "ön": "ㄣ", "en": "ㄣ",
+    "ang": "ㄤ",
+    "öng": "ㄥ", "eng": "ㄥ",
+    "ar": "ㄦ", "er": "ㄦ",
+    "i": "ㄧ", "í": "ㄧ",
+    "u": "ㄨ", "ú": "ㄨ",
+    "ü": "ㄩ", "ű": "ㄩ",
+}
+
+# Fordított mapping-ek (Zhuyin → magyar / angol / orosz közelítés)
+ZHUYIN_TO_HUNGARIAN = {
+    "ㄅ": "b", "ㄆ": "p", "ㄇ": "m", "ㄈ": "f",
+    "ㄉ": "d", "ㄊ": "t", "ㄋ": "n", "ㄌ": "l",
+    "ㄍ": "g", "ㄎ": "k", "ㄏ": "h",
+    "ㄐ": "cs", "ㄑ": "csʰ", "ㄒ": "hsz",
+    "ㄓ": "zs", "ㄔ": "cs", "ㄕ": "s", "ㄖ": "zs",
+    "ㄗ": "c", "ㄘ": "cʰ", "ㄙ": "sz",
+    "ㄚ": "a", "ㄛ": "o", "ㄜ": "ö", "ㄝ": "e",
+    "ㄞ": "áj", "ㄟ": "ej", "ㄠ": "au", "ㄡ": "ou",
+    "ㄢ": "an", "ㄣ": "ön", "ㄤ": "ang", "ㄥ": "öng",
+    "ㄦ": "ar",
+    "ㄧ": "i", "ㄨ": "u", "ㄩ": "ü",
+}
+
+ZHUYIN_TO_ENGLISH = {
+    "ㄅ": "b", "ㄆ": "p", "ㄇ": "m", "ㄈ": "f",
+    "ㄉ": "d", "ㄊ": "t", "ㄋ": "n", "ㄌ": "l",
+    "ㄍ": "g", "ㄎ": "k", "ㄏ": "h",
+    "ㄐ": "j", "ㄑ": "q", "ㄒ": "x",
+    "ㄓ": "zh", "ㄔ": "ch", "ㄕ": "sh", "ㄖ": "r",
+    "ㄗ": "z", "ㄘ": "c", "ㄙ": "s",
+    "ㄚ": "a", "ㄛ": "o", "ㄜ": "e", "ㄝ": "ê",
+    "ㄞ": "ai", "ㄟ": "ei", "ㄠ": "ao", "ㄡ": "ou",
+    "ㄢ": "an", "ㄣ": "en", "ㄤ": "ang", "ㄥ": "eng",
+    "ㄦ": "er",
+    "ㄧ": "i", "ㄨ": "u", "ㄩ": "ü",
+}
+
+ZHUYIN_TO_RUSSIAN = {
+    "ㄅ": "б", "ㄆ": "п", "ㄇ": "м", "ㄈ": "ф",
+    "ㄉ": "д", "ㄊ": "т", "ㄋ": "н", "ㄌ": "л",
+    "ㄍ": "г", "ㄎ": "к", "ㄏ": "х",
+    "ㄐ": "цз", "ㄑ": "ц", "ㄒ": "с",
+    "ㄓ": "дж", "ㄔ": "ч", "ㄕ": "ш", "ㄖ": "ж",
+    "ㄗ": "ц", "ㄘ": "ц", "ㄙ": "с",
+    "ㄚ": "а", "ㄛ": "о", "ㄜ": "э", "ㄝ": "е",
+    "ㄞ": "ай", "ㄟ": "эй", "ㄠ": "ао", "ㄡ": "оу",
+    "ㄢ": "ань", "ㄣ": "энь", "ㄤ": "ан", "ㄥ": "эн",
+    "ㄦ": "эр",
+    "ㄧ": "и", "ㄨ": "у", "ㄩ": "юй",
+}
+
+# Spoken names (Zhuyin hangok kínaiul – a Piper zh modellel olvastatjuk)
+ZHUYIN_SPOKEN_NAMES = {
+    "ㄅ": "ㄅ", "ㄆ": "ㄆ", "ㄇ": "ㄇ", "ㄈ": "ㄈ",
+    "ㄉ": "ㄉ", "ㄊ": "ㄊ", "ㄋ": "ㄋ", "ㄌ": "ㄌ",
+    "ㄍ": "ㄍ", "ㄎ": "ㄎ", "ㄏ": "ㄏ",
+    "ㄐ": "ㄐ", "ㄑ": "ㄑ", "ㄒ": "ㄒ",
+    "ㄓ": "ㄓ", "ㄔ": "ㄔ", "ㄕ": "ㄕ", "ㄖ": "ㄖ",
+    "ㄗ": "ㄗ", "ㄘ": "ㄘ", "ㄙ": "ㄙ",
+    "ㄚ": "ㄚ", "ㄛ": "ㄛ", "ㄜ": "ㄜ", "ㄝ": "ㄝ",
+    "ㄞ": "ㄞ", "ㄟ": "ㄟ", "ㄠ": "ㄠ", "ㄡ": "ㄡ",
+    "ㄢ": "ㄢ", "ㄣ": "ㄣ", "ㄤ": "ㄤ", "ㄥ": "ㄥ",
+    "ㄦ": "ㄦ",
+    "ㄧ": "ㄧ", "ㄨ": "ㄨ", "ㄩ": "ㄩ",
+}
+```
+
+**create_keys()** részben add hozzá:
+```python
+elif mode in (
+    MODE_CHINESE_TO_HUNGARIAN,
+    MODE_CHINESE_TO_ENGLISH,
+    MODE_CHINESE_TO_RUSSIAN,
+):
+    layout = ZHUYIN_KEYS
+```
+
+**on_key_click()** részben a megfelelő `elif` ágakat (a katakana mintájára):
+
+```python
+elif self.mode.get() == MODE_HUNGARIAN_TO_CHINESE:
+    letter = key.lower()
+    zhuyin = HUNGARIAN_TO_ZHUYIN.get(letter, letter)
+    self.type_text(zhuyin, spoken_text=HUNGARIAN_SPOKEN_NAMES.get(letter, letter), voice="hu")
+    self.speech.speak(zhuyin, "zh")
+
+elif self.mode.get() == MODE_CHINESE_TO_HUNGARIAN:
+    hun = ZHUYIN_TO_HUNGARIAN.get(key, key)
+    self.type_text(hun, spoken_text=key, voice="zh")
+    self.speak_hungarian_text(hun)
+
+# ... hasonlóan ENGLISH_TO_CHINESE, CHINESE_TO_ENGLISH, RUSSIAN_TO_CHINESE, CHINESE_TO_RUSSIAN
+```
+
+**change_mode()** és **check_speech_errors()** részekben kezeld a `CHINESE_SPEECH_MODES`-t is (hasonlóan a japánhoz).
+
+---
+
+### Összefoglaló – mit kell telepítened
+
+1. Már megvan a `piper-tts`.
+2. Töltsd le a kínai modelt (`zh_CN-huayan-medium` ajánlott) a voices mappába.
+3. Add hozzá a `"zh"` kulcsot a `VOICE_MODELS`-hoz.
+4. Illeszd be a fenti Zhuyin konstansokat és a módkezelést.
+
+Ha szeretnéd, a következő üzenetben odaadhatom a teljes, kész, bemásolható kódrészleteket (csak a változó részeket), vagy a teljes frissített fájlt is megírhatom. Szólj, melyik formátum a legkényelmesebb!

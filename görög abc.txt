@@ -1,0 +1,24 @@
+• Α, α – alfa
+• Β, β – béta
+• Γ, γ – gamma
+• Δ, δ – delta
+• Ε, ε – epszilon
+• Ζ, ζ – zéta
+• Η, η – éta
+• Θ, θ – théta
+• Ι, ι – ióta
+• Κ, κ – kappa
+• Λ, λ – lambda
+• Μ, μ – mű
+• Ν, ν – nű
+• Ξ, ξ – kszí
+• Ο, ο – omikron
+• Π, π – pí
+• Ρ, ρ – ró
+• Σ, σ, ς – szigma
+• Τ, τ – tau
+• Υ, υ – üpszilon
+• Φ, φ – fí
+• Χ, χ – khí
+• Ψ, ψ – pszí
+• Ω, ω – ómega

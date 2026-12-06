@@ -1,0 +1,25 @@
+…or create a new repository on the command line
+echo "# LANGUA" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/Zangzengha12345/LANGUA.git
+git push -u origin main
+…or push an existing repository from the command line
+git remote add origin https://github.com/Zangzengha12345/LANGUA.git
+git branch -M main
+git push -u origin main
+
+A git init parancs egy új, üres helyi Git-tárolót (repository-t) hoz létre az aktuális mappában
+
+Ha már össze van kötve a mappa a távoli repóval (pl. GitHubbal)
+
+Nyisd meg a terminált a mappában, és futtasd sorban ezt a három parancsot:
+1. git add . – Megjelöli a mappában lévő összes új és módosított fájlt feltöltésre 
+(a git commit -a önmagában az új fájlokat nem venné bele).
+2. git commit -m "Első feltöltés" – Elmenti a megjelölt fájlokat egy helyi verzióba az üzenettel.
+3. git push – Feltölti a mentett commitot a távoli szerverre (pl. GitHubra).
+
+A helyi kódod erőszakos feltöltéséhez a GitHubon lévő módosítások felülírásával 
+a git push --force (vagy biztonságosabb verzióban a git push --force-with-lease) parancsot kell használnod.

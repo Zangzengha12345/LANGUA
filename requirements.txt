@@ -1,3 +1,7 @@
-# Japanese offline voice requires Python 3.13: py -3.13 -m pip install -r requirements.txt
+# Python 3.13: py -3.13 -m pip install -r requirements.txt
 piper-tts==1.8.0
-kokoro-onnx==0.6.1
+
+
+
+
+Töltsd le a hivatalos [Windows CPU ZIP-et](https://github.com/VOICEVOX/voicevox/releases/download/0.26.3/voicevox-windows-cpu-0.26.3.zip), csomagold ki például a `D:\\Programok\\VOICEVOX` mappába, majd indítsd onnan a `VOICEVOX.exe`-t. Hagyd futva; a LANGUA ugyanúgy a `127.0.0.1:50021` helyi Engine-t használja. Ellenőrzésként nyisd meg a `http://127.0.0.1:50021/speakers` címet; JSON-listát kell mutatnia.

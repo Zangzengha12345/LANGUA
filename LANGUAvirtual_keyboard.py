@@ -1,11 +1,15 @@
 import ctypes
 import io
+import json
 import os
 import queue
 import subprocess
 import sys
 import threading
 import tkinter as tk
+import urllib.error
+import urllib.parse
+import urllib.request
 import wave
 import winsound
 from ctypes import wintypes
@@ -33,6 +37,12 @@ MODE_HUNGARIAN_TO_KATAKANA = "Magyar → Katakana"
 MODE_KATAKANA_TO_HUNGARIAN = "Katakana → Magyar"
 MODE_ENGLISH_TO_KATAKANA = "Angol → Katakana"
 MODE_KATAKANA_TO_ENGLISH = "Katakana → Angol"
+MODE_HUNGARIAN_TO_CHINESE = "Magyar → Kínai (Zhuyin)"
+MODE_CHINESE_TO_HUNGARIAN = "Kínai → Magyar"
+MODE_ENGLISH_TO_CHINESE = "Angol → Kínai"
+MODE_CHINESE_TO_ENGLISH = "Kínai → Angol"
+MODE_RUSSIAN_TO_CHINESE = "Orosz → Kínai"
+MODE_CHINESE_TO_RUSSIAN = "Kínai → Orosz"
 
 MODES = (
     MODE_HUNGARIAN,
@@ -44,9 +54,31 @@ MODES = (
     MODE_KATAKANA_TO_HUNGARIAN,
     MODE_ENGLISH_TO_KATAKANA,
     MODE_KATAKANA_TO_ENGLISH,
+    MODE_HUNGARIAN_TO_CHINESE,
+    MODE_CHINESE_TO_HUNGARIAN,
+    MODE_ENGLISH_TO_CHINESE,
+    MODE_CHINESE_TO_ENGLISH,
+    MODE_RUSSIAN_TO_CHINESE,
+    MODE_CHINESE_TO_RUSSIAN,
     MODE_LATIN,
     MODE_LATIN_TO_RUSSIAN,
     MODE_RUSSIAN_TO_LATIN,
+)
+
+JAPANESE_SPEECH_MODES = (
+    MODE_HUNGARIAN_TO_KATAKANA,
+    MODE_KATAKANA_TO_HUNGARIAN,
+    MODE_ENGLISH_TO_KATAKANA,
+    MODE_KATAKANA_TO_ENGLISH,
+)
+
+CHINESE_SPEECH_MODES = (
+    MODE_HUNGARIAN_TO_CHINESE,
+    MODE_CHINESE_TO_HUNGARIAN,
+    MODE_ENGLISH_TO_CHINESE,
+    MODE_CHINESE_TO_ENGLISH,
+    MODE_RUSSIAN_TO_CHINESE,
+    MODE_CHINESE_TO_RUSSIAN,
 )
 
 LATIN_KEYS = [
@@ -73,11 +105,20 @@ HUNGARIAN_KEYS = [
 ]
 
 KATAKANA_KEYS = [
-    ["ン", "ワ", "ラ", "ヤ", "マ", "ハ", "ナ", "タ", "サ", "カ", "ア"],
+    ["ン", "ワ", "ヲ", "ラ", "ヤ", "マ", "ハ", "ナ", "タ", "サ", "カ", "ア"],
     ["リ", "ミ", "ヒ", "ニ", "チ", "シ", "キ", "イ"],
     ["ル", "ユ", "ム", "フ", "ヌ", "ツ", "ス", "ク", "ウ"],
     ["レ", "メ", "ヘ", "ネ", "テ", "セ", "ケ", "エ"],
     ["ロ", "ヨ", "モ", "ホ", "ノ", "ト", "ソ", "コ", "オ"],
+    ["SPACE", "BACKSPACE"],
+]
+
+ZHUYIN_KEYS = [
+    ["ㄅ", "ㄆ", "ㄇ", "ㄈ", "ㄉ", "ㄊ", "ㄋ", "ㄌ"],
+    ["ㄍ", "ㄎ", "ㄏ", "ㄐ", "ㄑ", "ㄒ"],
+    ["ㄓ", "ㄔ", "ㄕ", "ㄖ", "ㄗ", "ㄘ", "ㄙ"],
+    ["ㄚ", "ㄛ", "ㄜ", "ㄝ", "ㄞ", "ㄟ", "ㄠ", "ㄡ"],
+    ["ㄢ", "ㄣ", "ㄤ", "ㄥ", "ㄦ", "ㄧ", "ㄨ", "ㄩ"],
     ["SPACE", "BACKSPACE"],
 ]
 
@@ -450,176 +491,259 @@ RUSSIAN_ADDITIONAL_SPEECH = {
     "ь": (("myagkiy znak", "en"), ("lágy jel", "hu"), ("soft sign", "en")),
 }
 
+# Hepburn-style readings from katakana japan karakterek.txt.
 KATAKANA_TO_ENGLISH = {
-    "ン": "n/m",
-    "ワ": "wa",
-    "ラ": "ra",
-    "ヤ": "ya",
-    "マ": "ma",
-    "ハ": "ha",
-    "ナ": "na",
-    "タ": "ta",
-    "サ": "sa",
-    "カ": "ka",
     "ア": "a",
-    "リ": "ri",
-    "ミ": "mi",
-    "ヒ": "hi",
-    "ニ": "ni",
-    "チ": "chi",
-    "シ": "shi",
-    "キ": "ki",
     "イ": "i",
-    "ル": "ru",
-    "ユ": "yu",
-    "ム": "mu",
-    "フ": "fu",
-    "ヌ": "nu",
-    "ツ": "tsu",
-    "ス": "su",
-    "ク": "ku",
     "ウ": "u",
-    "レ": "re",
-    "メ": "me",
-    "ヘ": "he",
-    "ネ": "ne",
-    "テ": "te",
-    "セ": "se",
-    "ケ": "ke",
     "エ": "e",
-    "ロ": "ro",
-    "ヨ": "yo",
-    "モ": "mo",
-    "ホ": "ho",
-    "ノ": "no",
-    "ト": "to",
-    "ソ": "so",
-    "コ": "ko",
     "オ": "o",
+    "カ": "ka",
+    "キ": "ki",
+    "ク": "ku",
+    "ケ": "ke",
+    "コ": "ko",
+    "サ": "sa",
+    "シ": "shi",
+    "ス": "su",
+    "セ": "se",
+    "ソ": "so",
+    "タ": "ta",
+    "チ": "chi",
+    "ツ": "tsu",
+    "テ": "te",
+    "ト": "to",
+    "ナ": "na",
+    "ニ": "ni",
+    "ヌ": "nu",
+    "ネ": "ne",
+    "ノ": "no",
+    "ハ": "ha",
+    "ヒ": "hi",
+    "フ": "fu",
+    "ヘ": "he",
+    "ホ": "ho",
+    "マ": "ma",
+    "ミ": "mi",
+    "ム": "mu",
+    "メ": "me",
+    "モ": "mo",
+    "ヤ": "ya",
+    "ユ": "yu",
+    "ヨ": "yo",
+    "ラ": "ra",
+    "リ": "ri",
+    "ル": "ru",
+    "レ": "re",
+    "ロ": "ro",
+    "ワ": "wa",
+    "ヲ": "o",
+    "ン": "n",
 }
 
 KATAKANA_TO_HUNGARIAN = {
-    "ン": "n/m",
-    "ワ": "va",
-    "ラ": "ra",
-    "ヤ": "ja",
-    "マ": "ma",
-    "ハ": "ha",
-    "ナ": "na",
-    "タ": "ta",
-    "サ": "sa",
-    "カ": "ka",
     "ア": "a",
-    "リ": "ri",
-    "ミ": "mi",
-    "ヒ": "hi",
-    "ニ": "ni",
-    "チ": "csi",
-    "シ": "si",
-    "キ": "ki",
     "イ": "i",
-    "ル": "ru",
-    "ユ": "ju",
-    "ム": "mu",
-    "フ": "fu",
-    "ヌ": "nu",
-    "ツ": "cu",
-    "ス": "szu",
-    "ク": "ku",
     "ウ": "u",
-    "レ": "re",
-    "メ": "me",
-    "ヘ": "he",
-    "ネ": "ne",
-    "テ": "te",
-    "セ": "sze",
-    "ケ": "ke",
     "エ": "e",
-    "ロ": "ro",
-    "ヨ": "jo",
-    "モ": "mo",
-    "ホ": "ho",
-    "ノ": "no",
-    "ト": "to",
-    "ソ": "szo",
-    "コ": "ko",
     "オ": "o",
+    "カ": "ka",
+    "キ": "ki",
+    "ク": "ku",
+    "ケ": "ke",
+    "コ": "ko",
+    "サ": "sza",
+    "シ": "si",
+    "ス": "szu",
+    "セ": "sze",
+    "ソ": "szo",
+    "タ": "ta",
+    "チ": "csi",
+    "ツ": "cu",
+    "テ": "te",
+    "ト": "to",
+    "ナ": "na",
+    "ニ": "ni",
+    "ヌ": "nu",
+    "ネ": "ne",
+    "ノ": "no",
+    "ハ": "ha",
+    "ヒ": "hi",
+    "フ": "fu",
+    "ヘ": "he",
+    "ホ": "ho",
+    "マ": "ma",
+    "ミ": "mi",
+    "ム": "mu",
+    "メ": "me",
+    "モ": "mo",
+    "ヤ": "ja",
+    "ユ": "ju",
+    "ヨ": "jo",
+    "ラ": "ra",
+    "リ": "ri",
+    "ル": "ru",
+    "レ": "re",
+    "ロ": "ro",
+    "ワ": "va",
+    "ヲ": "o",
+    "ン": "n",
 }
 
+# Katakana approximations of the Hungarian letter names spoken by the UI.
 HUNGARIAN_TO_KATAKANA = {
     "a": "ア",
-    "á": "アア",
-    "b": "ヘエ",
-    "c": "ツエ",
-    "cs": "チエ",
-    "d": "テエ",
-    "dz": "ツエ",
-    "dzs": "チエ",
+    "á": "アー",
+    "b": "ベー",
+    "c": "ツェー",
+    "cs": "チェー",
+    "d": "デー",
+    "dz": "ヅェー",
+    "dzs": "ジェー",
     "e": "エ",
-    "é": "エエ",
+    "é": "エー",
     "f": "エフ",
-    "g": "ケエ",
-    "gy": "チエ",
-    "h": "ハア",
+    "g": "ゲー",
+    "gy": "ギェー",
+    "h": "ハー",
     "i": "イ",
-    "í": "イイ",
-    "j": "イエ",
-    "k": "カア",
+    "í": "イー",
+    "j": "イェー",
+    "k": "カー",
     "l": "エル",
-    "ly": "イエ",
+    "ly": "イェー",
     "m": "エム",
-    "n": "エン",
+    "n": "エヌ",
     "ny": "エニ",
     "o": "オ",
-    "ó": "オオ",
+    "ó": "オー",
     "ö": "エ",
-    "ő": "エエ",
-    "p": "ヘエ",
-    "q": "クウ",
+    "ő": "エー",
+    "p": "ペー",
+    "q": "クー",
     "r": "エル",
-    "s": "エス",
+    "s": "エシ",
     "sz": "エス",
-    "t": "テエ",
-    "ty": "チエ",
+    "t": "テー",
+    "ty": "ティェー",
     "u": "ウ",
-    "ú": "ウウ",
+    "ú": "ウー", # PROBLEM WITH JAPANASE SPEECH 
     "ü": "ユ",
-    "ű": "ユウ",
-    "v": "ウエ",
-    "w": "ワ",
+    "ű": "ユー",
+    "v": "ヴェー",
+    "w": "ドゥプラヴェー",
     "x": "イクス",
-    "y": "イシロン",
-    "z": "セエ",
-    "zs": "シエ",
+    "y": "イプシロン",
+    "z": "ゼー",
+    "zs": "ジェー",
 }
 
+# Japanese katakana spellings of English letter names (not letter sounds in words).
 ENGLISH_TO_KATAKANA = {
     "a": "エイ",
-    "b": "ヒイ",
-    "c": "シイ",
-    "d": "テイ",
-    "e": "イイ",
+    "b": "ビー",
+    "c": "シー",
+    "d": "ディー",
+    "e": "イー",
     "f": "エフ",
-    "g": "シエイ",
+    "g": "ジー",
     "h": "エイチ",
     "i": "アイ",
-    "j": "シエイ",
+    "j": "ジェイ",
     "k": "ケイ",
     "l": "エル",
     "m": "エム",
-    "n": "エン",
-    "o": "オウ",
-    "p": "ヘイ",
-    "q": "キユウ",
-    "r": "アル",
+    "n": "エヌ",
+    "o": "オー",
+    "p": "ピー",
+    "q": "キュー",
+    "r": "アール",
     "s": "エス",
-    "t": "テイ",
-    "u": "ユウ",
-    "v": "ウイ",
-    "w": "タフルユウ",
-    "x": "エクス",
+    "t": "ティー",
+    "u": "ユー",
+    "v": "ヴィー",
+    "w": "ダブリュー",
+    "x": "エックス",
     "y": "ワイ",
-    "z": "セイ",
+    "z": "ズィー",
+}
+
+# Approximate Zhuyin sounds using each target language's spelling conventions.
+ZHUYIN_TO_HUNGARIAN = {
+    "ㄅ": "p", "ㄆ": "pʰ", "ㄇ": "m", "ㄈ": "f",
+    "ㄉ": "t", "ㄊ": "tʰ", "ㄋ": "n", "ㄌ": "l",
+    "ㄍ": "k", "ㄎ": "kʰ", "ㄏ": "h",
+    "ㄐ": "cs", "ㄑ": "csʰ", "ㄒ": "hsz",
+    "ㄓ": "zs", "ㄔ": "cs", "ㄕ": "s", "ㄖ": "zs",
+    "ㄗ": "c", "ㄘ": "cʰ", "ㄙ": "sz",
+    "ㄚ": "a", "ㄛ": "o", "ㄜ": "ö", "ㄝ": "e",
+    "ㄞ": "áj", "ㄟ": "ej", "ㄠ": "au", "ㄡ": "ou",
+    "ㄢ": "an", "ㄣ": "ön", "ㄤ": "ang", "ㄥ": "öng",
+    "ㄦ": "ar", "ㄧ": "i", "ㄨ": "u", "ㄩ": "ü",
+}
+
+ZHUYIN_TO_ENGLISH = {
+    "ㄅ": "b", "ㄆ": "p", "ㄇ": "m", "ㄈ": "f",
+    "ㄉ": "d", "ㄊ": "t", "ㄋ": "n", "ㄌ": "l",
+    "ㄍ": "g", "ㄎ": "k", "ㄏ": "h",
+    "ㄐ": "j", "ㄑ": "ch", "ㄒ": "sh",
+    "ㄓ": "zh", "ㄔ": "ch", "ㄕ": "sh", "ㄖ": "r",
+    "ㄗ": "ts", "ㄘ": "ts", "ㄙ": "s",
+    "ㄚ": "ah", "ㄛ": "aw", "ㄜ": "uh", "ㄝ": "eh",
+    "ㄞ": "eye", "ㄟ": "ay", "ㄠ": "ow", "ㄡ": "oh",
+    "ㄢ": "ahn", "ㄣ": "un", "ㄤ": "ahng", "ㄥ": "ung",
+    "ㄦ": "er", "ㄧ": "ee", "ㄨ": "oo", "ㄩ": "ew",
+}
+
+ZHUYIN_TO_RUSSIAN = {
+    "ㄅ": "п", "ㄆ": "пх", "ㄇ": "м", "ㄈ": "ф",
+    "ㄉ": "т", "ㄊ": "тх", "ㄋ": "н", "ㄌ": "л",
+    "ㄍ": "к", "ㄎ": "кх", "ㄏ": "х",
+    "ㄐ": "цз", "ㄑ": "цх", "ㄒ": "сь",
+    "ㄓ": "чж", "ㄔ": "чх", "ㄕ": "ш", "ㄖ": "ж",
+    "ㄗ": "ц", "ㄘ": "цх", "ㄙ": "с",
+    "ㄚ": "а", "ㄛ": "о", "ㄜ": "э", "ㄝ": "е",
+    "ㄞ": "ай", "ㄟ": "эй", "ㄠ": "ао", "ㄡ": "оу",
+    "ㄢ": "ань", "ㄣ": "энь", "ㄤ": "ан", "ㄥ": "эн",
+    "ㄦ": "эр", "ㄧ": "и", "ㄨ": "у", "ㄩ": "юй",
+}
+
+# Zhuyin approximations of spoken alphabet names, not isolated letter sounds.
+HUNGARIAN_TO_ZHUYIN = {
+    "a": "ㄚ", "á": "ㄚ",
+    "b": "ㄅㄝ", "c": "ㄘㄝ", "cs": "ㄔㄝ",
+    "d": "ㄉㄝ", "dz": "ㄗㄝ", "dzs": "ㄓㄝ",
+    "e": "ㄝ", "é": "ㄝ", "f": "ㄝㄈ",
+    "g": "ㄍㄝ", "gy": "ㄐㄧㄝ", "h": "ㄏㄚ",
+    "i": "ㄧ", "í": "ㄧ", "j": "ㄧㄝ", "k": "ㄎㄚ",
+    "l": "ㄝㄌ", "ly": "ㄧㄝ", "m": "ㄝㄇ", "n": "ㄝㄋ",
+    "ny": "ㄝㄋㄧ", "o": "ㄛ", "ó": "ㄛ", "ö": "ㄩ", "ő": "ㄩ",
+    "p": "ㄆㄝ", "q": "ㄎㄨ", "r": "ㄝㄖ", "s": "ㄝㄕ",
+    "sz": "ㄝㄙ", "t": "ㄊㄝ", "ty": "ㄐㄧㄝ",
+    "u": "ㄨ", "ú": "ㄨ", "ü": "ㄩ", "ű": "ㄩ",
+    "v": "ㄈㄝ", "w": "ㄉㄨㄅㄌㄚㄈㄝ",
+    "x": "ㄧㄎㄙ", "y": "ㄧㄆㄙㄧㄌㄛㄋ",
+    "z": "ㄗㄝ", "zs": "ㄕㄝ",
+}
+
+ENGLISH_TO_ZHUYIN = {
+    "a": "ㄟ", "b": "ㄅㄧ", "c": "ㄙㄧ", "d": "ㄉㄧ",
+    "e": "ㄧ", "f": "ㄝㄈ", "g": "ㄐㄧ", "h": "ㄟㄔ",
+    "i": "ㄞ", "j": "ㄐㄟ", "k": "ㄎㄟ", "l": "ㄝㄌ",
+    "m": "ㄝㄇ", "n": "ㄝㄋ", "o": "ㄡ", "p": "ㄆㄧ",
+    "q": "ㄎㄧㄩ", "r": "ㄚㄦ", "s": "ㄝㄙ", "t": "ㄊㄧ",
+    "u": "ㄧㄩ", "v": "ㄈㄧ", "w": "ㄉㄚㄅㄌㄧㄩ",
+    "x": "ㄝㄎㄙ", "y": "ㄨㄞ", "z": "ㄗㄧ",
+}
+
+RUSSIAN_TO_ZHUYIN = {
+    "а": "ㄚ", "б": "ㄅ", "в": "ㄈ", "г": "ㄍ", "д": "ㄉ",
+    "е": "ㄝ", "ё": "ㄧㄛ", "ж": "ㄖ", "з": "ㄗ", "и": "ㄧ",
+    "й": "ㄧ", "к": "ㄎ", "л": "ㄌ", "м": "ㄇ", "н": "ㄋ",
+    "о": "ㄛ", "п": "ㄆ", "р": "ㄖ", "с": "ㄙ", "т": "ㄊ",
+    "у": "ㄨ", "ф": "ㄈ", "х": "ㄏ", "ц": "ㄗ", "ч": "ㄔ",
+    "ш": "ㄕ", "щ": "ㄕ", "ъ": "ㄦ", "ы": "ㄧ", "ь": "ㄦ",
+    "э": "ㄜ", "ю": "ㄩ", "я": "ㄧㄚ",
 }
 
 HUNGARIAN_OUTPUT_SPOKEN_NAMES = {
@@ -632,13 +756,16 @@ KEYEVENTF_KEYUP = 0x0002
 KEYEVENTF_UNICODE = 0x0004
 
 VOICE_DIR = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "LANGUA" / "voices"
-KOKORO_MODEL_PATH = VOICE_DIR / "kokoro-v1.0.onnx"
-KOKORO_VOICE_PATH = VOICE_DIR / "voices-v1.0.bin"
-KOKORO_JAPANESE_VOICE = "jf_alpha"
+VOICEVOX_ENGINE_URL = os.environ.get(
+    "LANGUA_VOICEVOX_URL",
+    "http://127.0.0.1:50021",
+).rstrip("/")
+VOICEVOX_SPEAKER_ID = 3
 VOICE_MODELS = {
     "hu": VOICE_DIR / "hu_HU-anna-medium.onnx",
     "ru": VOICE_DIR / "ru_RU-irina-medium.onnx",
     "en": VOICE_DIR / "en_US-lessac-medium.onnx",
+    "zh": VOICE_DIR / "zh_CN-huayan-medium.onnx",
 }
 
 
@@ -676,19 +803,94 @@ class OfflineSpeech:
     def __init__(self):
         self.jobs = queue.Queue()
         self.errors = queue.Queue()
+        self.japanese_ready = threading.Event()
+        self.japanese_preload_queued = False
+        self._generation_lock = threading.Lock()
+        self._generation = 0
         self.worker = threading.Thread(target=self._run, daemon=True)
         self.worker.start()
 
+    def _enqueue(self, text, voice):
+        with self._generation_lock:
+            self.jobs.put((text, voice, self._generation))
+
+    def _is_current_generation(self, generation):
+        with self._generation_lock:
+            return generation == self._generation
+
     def speak(self, text, voice):
         if text:
-            self.jobs.put((text, voice))
+            self._enqueue(text, voice)
+
+    def preload_japanese(self):
+        if not self.japanese_ready.is_set() and not self.japanese_preload_queued:
+            self.japanese_preload_queued = True
+            self._enqueue("", "ja")
+
+    def stop(self):
+        with self._generation_lock:
+            self._generation += 1
+            self.japanese_preload_queued = False
+            while True:
+                try:
+                    self.jobs.get_nowait()
+                except queue.Empty:
+                    break
+                else:
+                    self.jobs.task_done()
+
+            try:
+                winsound.PlaySound(None, 0)
+            except RuntimeError as error:
+                self.errors.put(f"Nem sikerült leállítani a hangot: {error}")
 
     def close(self):
         self.jobs.put(None)
 
+    def _voicevox_request(self, path, params=None, payload=None, method="GET"):
+        url = f"{VOICEVOX_ENGINE_URL}{path}"
+        if params:
+            url = f"{url}?{urllib.parse.urlencode(params)}"
+
+        headers = {}
+        if payload is not None:
+            headers["Content-Type"] = "application/json"
+        request = urllib.request.Request(
+            url,
+            data=payload,
+            headers=headers,
+            method=method,
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                return response.read()
+        except urllib.error.HTTPError as error:
+            detail = error.read().decode("utf-8", errors="replace")
+            raise RuntimeError(
+                f"VOICEVOX Engine hiba ({error.code}): {detail or error.reason}"
+            ) from error
+        except urllib.error.URLError as error:
+            raise RuntimeError(
+                f"VOICEVOX nem érhető el ({VOICEVOX_ENGINE_URL}); "
+                "indítsd el a VOICEVOX Engine-t."
+            ) from error
+
+    def _synthesize_japanese(self, text):
+        speaker = VOICEVOX_SPEAKER_ID
+        audio_query = self._voicevox_request(
+            "/audio_query",
+            params={"text": text, "speaker": speaker},
+            method="POST",
+        )
+        return self._voicevox_request(
+            "/synthesis",
+            params={"speaker": speaker},
+            payload=audio_query,
+            method="POST",
+        )
+
     def _run(self):
         voices = {}
-        kokoro = None
         failed_voices = set()
         synthesis_config = SynthesisConfig(length_scale=1.2)
 
@@ -698,39 +900,34 @@ class OfflineSpeech:
                 self.jobs.task_done()
                 return
 
-            text, voice_name = job
+            text, voice_name, generation = job
             try:
+                if not self._is_current_generation(generation):
+                    continue
+
                 if voice_name in failed_voices:
                     continue
 
                 if voice_name == "ja":
-                    if kokoro is None:
-                        for model_path in (KOKORO_MODEL_PATH, KOKORO_VOICE_PATH):
-                            if not model_path.is_file():
-                                raise FileNotFoundError(
-                                    f"Hiányzó Kokoro japán hangfájl: {model_path}"
-                                )
-                        from kokoro_onnx import Kokoro
-
-                        kokoro = Kokoro(
-                            str(KOKORO_MODEL_PATH),
-                            str(KOKORO_VOICE_PATH),
+                    if not text:
+                        speakers = json.loads(
+                            self._voicevox_request("/speakers").decode("utf-8")
                         )
+                        if not any(
+                            style.get("id") == VOICEVOX_SPEAKER_ID
+                            for speaker in speakers
+                            for style in speaker.get("styles", ())
+                        ):
+                            raise ValueError(
+                                "A beállított VOICEVOX hangazonosító "
+                                f"({VOICEVOX_SPEAKER_ID}) nem található."
+                            )
+                        self._synthesize_japanese("ア")
+                        self.japanese_ready.set()
+                        continue
 
-                    samples, sample_rate = kokoro.create(
-                        text,
-                        voice=KOKORO_JAPANESE_VOICE,
-                        speed=0.85,
-                        lang="ja",
-                    )
-                    audio_frames = (
-                        (samples * 32767)
-                        .clip(-32768, 32767)
-                        .astype("<i2")
-                        .tobytes()
-                    )
-                    channels = 1
-                    sample_width = 2
+                    audio_data = self._synthesize_japanese(text)
+                    self.japanese_ready.set()
                 else:
                     if voice_name not in voices:
                         model_path = VOICE_MODELS[voice_name]
@@ -757,16 +954,23 @@ class OfflineSpeech:
                     sample_width = chunks[0].sample_width
                     sample_rate = chunks[0].sample_rate
 
-                audio = io.BytesIO()
-                with wave.open(audio, "wb") as output:
-                    output.setnchannels(channels)
-                    output.setsampwidth(sample_width)
-                    output.setframerate(sample_rate)
-                    output.writeframes(audio_frames)
+                    audio = io.BytesIO()
+                    with wave.open(audio, "wb") as output:
+                        output.setnchannels(channels)
+                        output.setsampwidth(sample_width)
+                        output.setframerate(sample_rate)
+                        output.writeframes(audio_frames)
+                    audio_data = audio.getvalue()
 
-                winsound.PlaySound(audio.getvalue(), winsound.SND_MEMORY)
+                if not self._is_current_generation(generation):
+                    continue
+
+                winsound.PlaySound(audio_data, winsound.SND_MEMORY)
             except Exception as error:
-                failed_voices.add(voice_name)
+                if voice_name != "ja":
+                    failed_voices.add(voice_name)
+                else:
+                    self.japanese_preload_queued = False
                 self.errors.put(str(error))
             finally:
                 self.jobs.task_done()
@@ -823,6 +1027,24 @@ class VirtualKeyboard:
         )
         mode_menu.config(font=("Arial", 10, "bold"), padx=5)
         mode_menu.pack(side=tk.LEFT, padx=3)
+
+        tk.Button(
+            self.control_frame,
+            text="HANG LEÁLLÍTÁSA",
+            font=("Arial", 9, "bold"),
+            bg="#c0392b",
+            fg="white",
+            command=self.stop_speech,
+        ).pack(side=tk.LEFT, padx=5)
+
+        tk.Button(
+            self.control_frame,
+            text="Restart",
+            font=("Arial", 9, "bold"),
+            bg="#2980b9",
+            fg="white",
+            command=self.restart,
+        ).pack(side=tk.LEFT, padx=3)
 
         self.status_label = tk.Label(
             self.control_frame,
@@ -895,11 +1117,40 @@ class VirtualKeyboard:
                 error = self.speech.errors.get_nowait()
             except queue.Empty:
                 break
-            self.status_label.config(text=f"Felolvasási hiba: {error[:40]}")
+            if error.startswith("VOICEVOX nem érhető el"):
+                message = "Indítsd el a VOICEVOX Engine-t"
+            else:
+                message = f"Felolvasási hiba: {error[:40]}"
+            self.status_label.config(text=message)
+
+        if (
+            self.mode.get() in JAPANESE_SPEECH_MODES
+            and self.speech.japanese_ready.is_set()
+        ):
+            self.status_label.config(text="Japán hang készen áll")
 
         self.root.after(200, self.check_speech_errors)
 
     def close(self):
+        self.speech.close()
+        self.root.destroy()
+
+    def stop_speech(self):
+        self.speech.stop()
+
+    def restart(self):
+        self.speech.stop()
+        command = [
+            sys.executable,
+            str(Path(__file__).resolve()),
+            *sys.argv[1:],
+        ]
+        try:
+            subprocess.Popen(command)
+        except OSError as error:
+            self.status_label.config(text=f"Restart failed: {error}")
+            return
+
         self.speech.close()
         self.root.destroy()
 
@@ -967,6 +1218,19 @@ class VirtualKeyboard:
         mode = self.mode.get()
         if mode in (MODE_RUSSIAN_TO_LATIN, MODE_RUSSIAN_TO_HUNGARIAN):
             layout = RUSSIAN_KEYS
+        elif mode in (
+            MODE_KATAKANA_TO_HUNGARIAN,
+            MODE_KATAKANA_TO_ENGLISH,
+        ):
+            layout = KATAKANA_KEYS
+        elif mode in (
+            MODE_CHINESE_TO_HUNGARIAN,
+            MODE_CHINESE_TO_ENGLISH,
+            MODE_CHINESE_TO_RUSSIAN,
+        ):
+            layout = ZHUYIN_KEYS
+        elif mode == MODE_RUSSIAN_TO_CHINESE:
+            layout = RUSSIAN_KEYS
         elif mode in (MODE_KATAKANA_TO_HUNGARIAN, MODE_KATAKANA_TO_ENGLISH):
             layout = KATAKANA_KEYS
         elif mode in (
@@ -974,6 +1238,7 @@ class VirtualKeyboard:
             MODE_HUNGARIAN_TO_RUSSIAN,
             MODE_HUNGARIAN_TO_ENGLISH,
             MODE_HUNGARIAN_TO_KATAKANA,
+            MODE_HUNGARIAN_TO_CHINESE,
         ):
             layout = HUNGARIAN_KEYS
         else:
@@ -1010,6 +1275,12 @@ class VirtualKeyboard:
         self.close_variant_popup()
         self.cancel_press()
         self.create_keys()
+        if self.mode.get() in JAPANESE_SPEECH_MODES:
+            if self.speech.japanese_ready.is_set():
+                self.status_label.config(text="Japán hang készen áll")
+            else:
+                self.status_label.config(text="Japán hang betöltése…")
+                self.speech.preload_japanese()
 
     def on_key_press(self, event, key):
         if self.mode.get() != MODE_LATIN or key not in LATIN_TO_RUSSIAN:
@@ -1147,7 +1418,7 @@ class VirtualKeyboard:
                 spoken_text=key,
                 voice="ja",
             )
-            spoken_hungarian = "en vagy em" if key == "ン" else hungarian_text
+            spoken_hungarian = "en" if key == "ン" else hungarian_text
             self.speech.speak(spoken_hungarian, "hu")
         elif self.mode.get() == MODE_ENGLISH_TO_KATAKANA:
             letter = key.lower()
@@ -1165,8 +1436,56 @@ class VirtualKeyboard:
                 spoken_text=key,
                 voice="ja",
             )
-            spoken_english = "en or em" if key == "ン" else english_text
+            spoken_english = "en" if key == "ン" else english_text
             self.speech.speak(spoken_english, "en")
+        elif self.mode.get() == MODE_HUNGARIAN_TO_CHINESE:
+            letter = key.lower()
+            zhuyin_text = HUNGARIAN_TO_ZHUYIN[letter]
+            self.type_text(
+                zhuyin_text,
+                spoken_text=HUNGARIAN_SPOKEN_NAMES[letter],
+                voice="hu",
+            )
+            self.speech.speak(zhuyin_text, "zh")
+        elif self.mode.get() == MODE_CHINESE_TO_HUNGARIAN:
+            hungarian_text = ZHUYIN_TO_HUNGARIAN[key]
+            self.type_text(
+                hungarian_text,
+                spoken_text=hungarian_text,
+                voice="hu",
+            )
+        elif self.mode.get() == MODE_ENGLISH_TO_CHINESE:
+            letter = key.lower()
+            zhuyin_text = ENGLISH_TO_ZHUYIN[letter]
+            self.type_text(
+                zhuyin_text,
+                spoken_text=LATIN_SPOKEN_NAMES[letter],
+                voice="en",
+            )
+            self.speech.speak(zhuyin_text, "zh")
+        elif self.mode.get() == MODE_CHINESE_TO_ENGLISH:
+            english_text = ZHUYIN_TO_ENGLISH[key]
+            self.type_text(
+                english_text,
+                spoken_text=english_text,
+                voice="en",
+            )
+        elif self.mode.get() == MODE_RUSSIAN_TO_CHINESE:
+            letter = key.lower()
+            zhuyin_text = RUSSIAN_TO_ZHUYIN[letter]
+            self.type_text(
+                zhuyin_text,
+                spoken_text=RUSSIAN_SPOKEN_NAMES[letter],
+                voice="ru",
+            )
+            self.speech.speak(zhuyin_text, "zh")
+        elif self.mode.get() == MODE_CHINESE_TO_RUSSIAN:
+            russian_text = ZHUYIN_TO_RUSSIAN[key]
+            self.type_text(
+                russian_text,
+                spoken_text=russian_text,
+                voice="ru",
+            )
         elif self.mode.get() == MODE_LATIN:
             self.type_text(
                 key.lower(),
@@ -1263,6 +1582,8 @@ class VirtualKeyboard:
                 voice = "ru"
                 if len(text) == 1:
                     spoken_text = RUSSIAN_SPOKEN_NAMES.get(text.lower(), spoken_text)
+            elif any("\u3100" <= char <= "\u312f" for char in text):
+                voice = "zh"
             else:
                 voice = "en"
                 if len(text) == 1:

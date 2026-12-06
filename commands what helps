@@ -1,0 +1,11 @@
+
+1. Beállítás a settings.json fájlban (biztos megoldás)
+
+1. Nyomd meg a Ctrl + Shift + P billentyűkombinációt (Macen Cmd + Shift + P).
+2. Írd be: Open User Settings (JSON).
+3. A megnyíló fájl kapcsos zárói közé írd be ezt a sort:json
+"editor.wordWrap": "on"
+
+vagy keress rá word wrap ezután Ctrl + Shift + P
+
+Or search word wrap after Ctrl + Shift + P

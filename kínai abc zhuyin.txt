@@ -1,0 +1,143 @@
+ㄘ cʰ csiszolás oda vissza és az vizes volt
+
+ez egy egyetemi dokumentumhoz, programhoz hasonló nyelvi segítő program és ez egy olyan szövegfájl, ami egyetemi lehetne
+akár, mert miért ne a lényeg az ez csak a mesterséges intelligenciával összeszedett tudás,
+ez nem jelenti azt ebből nincs megfizethető vagy már most tanult hasonló verzió valahol máshol papíron vagy számítógépen
+
+This is a language-assistance tool—similar to those used for university-related documents or programs—and the text file 
+itself could easily pass for academic material. The point is that this content is simply knowledge compiled by artificial
+intelligence; however, this does not mean that a similar version—whether in print or digital format—does not already exist
+elsewhere, perhaps as part of an proven study program.
+
+
+minden ellenőrizhető volt és elkészíthető mesterséges intelligenciával ez teljesen nyugodtan kiírható
+
+Everything could be verified and produced using artificial intelligence; this can be stated with complete confidence
+
+
+"ㄅ": "p", "ㄆ": "pʰ", "ㄇ": "m", "ㄈ": "f",
+    "ㄉ": "t", "ㄊ": "tʰ", "ㄋ": "n", "ㄌ": "l",
+    "ㄍ": "k", "ㄎ": "kʰ", "ㄏ": "h",
+    "ㄐ": "cs", "ㄑ": "csʰ", "ㄒ": "hsz",
+    "ㄓ": "zs", "ㄔ": "cs", "ㄕ": "s", "ㄖ": "zs",
+    "ㄗ": "c", "ㄘ": "cʰ", "ㄙ": "sz",
+    "ㄚ": "a", "ㄛ": "o", "ㄜ": "ö", "ㄝ": "e",
+    "ㄞ": "áj", "ㄟ": "ej", "ㄠ": "au", "ㄡ": "ou",
+    "ㄢ": "an", "ㄣ": "ön", "ㄤ": "ang", "ㄥ": "öng",
+    "ㄦ": "ar", "ㄧ": "i", "ㄨ": "u", "ㄩ": "ü",
+
+"ㄩ": "ü",üreg 
+"ㄨ": "u", szur karcol amúgy csak kővel ezért szúr 
+ "ㄧ": "i", i illik hajlik
+"ㄦ": "ar" ara ara arra arra ropog a folyónál a fű
+"ㄥ": "öng" csüng a fa ága 
+"ㄤ": "ang" a fa hang zeng gircses görcsös ága áhga 
+"ㄣ": "ön" önt elhajlik a földön ide oda folyik
+"ㄢ": "an" azon az agyag vályog sár szalma ház
+"ㄡ": "ou" oda ur ír vagy űr vagy ez az, amúgy ural hegység úr szúr kővel írt ropog a kő
+"ㄠ": "au" tüske fáj ÁÁÁÁÁÁÁUUUUUUUUU
+"ㄟ": "ej" ejt le valamit
+"ㄞ": "áj" ez egy ember és eldől ájul malom forog nem náci jelkép
+"ㄝ": "e" enni lehet nyárs az hús sütve
+"ㄜ": "ö" köcsög készítés kerámia agyagból vagy tűzhely vályogból a lényeg íveg gömb ö
+"ㄛ": "o" o fold angol szó hajt magyarul föld Föld bolygó
+ "ㄚ": "a" arra arra ara ara ami arra ropog és az a távlátás ívek a fű mutattak
+a földeken, amin fű van
+"ㄙ": "sz" szikra szúr szórakozik kar amúgy a kopácsolás éles kő gyártása a barlangnál
+"ㄘ": "cʰ" csiszol oda vissza kővel és simul a kő és az vizes is lehet, de simul
+és cs hangja van
+ kar ív c növény vágás lehetne de amúgy
+elszakad a cérna vagy selyem esetleg fonál vágás
+fű szál vágás éles hosszú valamivel
+a cigány pedig ugyanaz a szó indiában paraszt
+vágja a füvet, a termést
+"ㄗ": "c" 
+
+Gyakori szavak önálló ㄗ (zi) szótaggal
+
+• 子 (ㄗˇ / zǐ) – gyerek, fiú, mag (pl. 孩子 háizi = gyerek)
+• 字 (ㄗˋ / zì) – írásjegy, betű, szó (pl. 漢字 hànzì = kínai írásjegy)
+• 自 (ㄗˋ / zì) – saját, maga (pl. 自己 zìjǐ = saját maga)
+• 紫 (ㄗˇ / zǐ) – lila (pl. 紫色 zǐsè = lila szín)
+• 資 (ㄗ / zī) – tőke, forrás, adat (pl. 資料 zīliào = anyag, adat)
+
+Gyakori szavak ㄗ kezdetű összetett szótagokkal
+
+• 在 (ㄗㄞˋ / zài) – -ban/-ben, létezni, éppen (pl. 現在 xiànzài = most)
+• 再 (ㄗㄞˋ / zài) – újra, megint (pl. 再見 zàijiàn = viszontlátásra)
+• 早 (ㄗㄠˇ / zǎo) – korán, reggel (pl. 早上 zǎoshang = reggel)
+• 走 (ㄗㄡˇ / zǒu) – menni, sétálni (pl. 走路 zǒulù = gyalogolni)
+• 做 (ㄗㄨㄛˋ / zuò) – csinálni, készíteni (pl. 做飯 zuòfàn = főzni)
+• 坐 (ㄗㄨㄛˋ / zuò) – ülni, utazni járművel (pl. 請坐 qǐngzuò = foglaljon helyet)
+• 最 (ㄗㄨㄟˋ / zuì) – leg- (fokozásnál, pl. 最好 zuìhǎo = legjobb)
+• 總 (ㄗㄨㄥˇ / zǒng) – mindig, összesen, fő- (pl. 總是 zǒngshì = mindig)
+
+csak a kő kaviccsal való dolgozás lehet, de hogy mire hasonlít?
+hát vagy nehezen a falra ami kő vagy inkább egy
+balta az szóval balta lesz az
+
+"ㄓ": "zs" ㄓ Zsidócseresznye zsizsegő rovar fa, bokor
+"ㄐ": "cs" vizes szavak 
+• 雞蛋 (jīdàn, ㄐㄧ ㄉㄢˋ) – tojás
+• 橘子 (júzi, ㄐㄩˊ ㄗ˙) – mandarin / narancs
+• 剪刀 (jiǎndāo, ㄐㄧㄢˇ ㄉㄠ) – olló
+• 家 (jiā, ㄐㄧㄚ) – otthon, család 
+el csalja veszi meg még a jihad is dzsihad cs ly folyó dzsuvás jó jön
+nem magyarul van tény, de hasonlít és kész, mert természet hangjai
+a családalapításról szól, azért harcolnak 
+a muszlimok vízért
+• 車 / 轎車 (jiàochē, ㄐㄧㄠˋ ㄔㄜ) – személyautó
+• 腳 (jiǎo, ㄐㄧㄠˇ) – láb
+• 老師 / 教授 (jiàoshòu, ㄐㄧㄠˋ ㄕㄡˋ) – professzor
+• 今天 (jīntiān, ㄐㄧㄣ ㄊㄧㄢ) – ma
+• 酒 (jiǔ, ㄐㄧㄡˇ) – alkohol, bor/szesz
+• 警察 (jǐngchá, ㄐㄧㄥˇ ㄔㄚˊ) – rendőr csendőr
+volt régen
+ez a bal keze az embernek azzal csámcsogva eszik
+jobb kézzel mást csináltak akkor ezek szerint
+nem csak muszlimok ilyenek, de ez múlt
+"ㄏ": "h" szél hang fentről le ha a H h betű láb
+akkor ez is láb lehet, de nem az, hanem irány és
+az ember hajol ez nem törik nyugi csak irány
+az nem törik a gerinc haha
+• 哈密瓜 (hāmìguā – ㄏㄚ ㄇㄧˋ ㄍㄨㄚ) – sárgadinnye
+• 花朵 (huāduǒ – ㄏㄨㄚ ㄉㄨㄛˇ) – virág
+• 河馬 (hémǎ – ㄏㄜˊ ㄇㄚˇ) – víziló
+• 蝴蝶 (húdié – ㄏㄨˊ ㄉㄧㄝˊ) – pillangó
+• 黑 (hēi – ㄏㄟ) – fekete
+• 海 (hǎi – ㄏㄞˇ) – tenger
+• 喝 (hē – ㄏㄜ) – iszik
+• 好 (hǎo – ㄏㄠˇ) – jó
+folyik és attól jó, érte lehajol tenger
+fekete obszidián vagy gránit kemény iszik
+"ㄎ": "kʰ" 
+• 看 (ㄎㄢˋ / kàn) – néz, lát
+• 開 (ㄎㄞ / kāi) – nyit, vezet (járművet), elindít
+• 可 (ㄎㄜˇ / kě) – lehet, -ható/-hető
+• 科 (ㄎㄜ / kē) – tudomány, szakterület, tantárgy
+• 口 (ㄎㄡˇ / kǒu) – száj, nyílás
+• 快 (ㄎㄨㄞˋ / kuài) – gyors, hamar
+• 苦 (ㄎㄨˇ / kǔ) – keserű, nehéz, gyötrelmes
+a kőfaragás a balta elkészítése gyötrelmes volt, mert látok
+és megjegyezték szikra szakadt ki a kőből a kő darab
+h betű lehajol és ez pedig egy lefelét jelent a síkon,
+ahol 5 öt magyarul és az ütni meg van angol szó
+hit ütni meg magyarul hit hiszek és itt szavunk,
+ami azt jelenti csak ez az hasonló, mert homo
+sapien sapiens és márpedig hangok után 1 genetikai
+kódunk van és nem tilos megtanulni, hogy kereskedtünk
+régen és összefonódott a sok szó hasonlóra
+lehetne "kitt" meg "kott" is a hol kínaiul vagy 
+"lora" "lire" az it a fű miatt
+!!!!----++++amúgy azt veszem észre a legértelmesebb 
+a kínai angol magyar nyelvtanulás----++++!!!!
+!!!!----++++amúgy azt veszem észre a legértelmesebb 
+a kínai angol európai nyelvtanulás----++++!!!!
+
+
+"ㄍ": "k" éles kő kövek érintkezése halad az él
+a kő favágásra való
+azért kettő mert halad balra jobb kézzel vágtak
+fát és ilyen alakja volt
+
+

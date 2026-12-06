@@ -1,53 +1,70 @@
-ンワラヤマハナタサカア a
-n/m
-wa
-ra
-ya
-ma
-ha
-na
-ta
-sa
-ka
-a
-リ
-ミヒニチシキイi
-ri
-mi
-hi
-ni
-chi
-shi
-ki
-ルユムフヌツスクウ u
-ru
-yu
-mu
-fu
-nu
-tsu
-su
-ku
-レ
-メヘネテセケエ e
-re
-me
-he
-ne
-te
-se
-ke
-e
-フロ ヨモホノトソコオ。
-ro
-yo
-mo
-ho
-no
-to
-SO
-ko
-
 ez az igazi használt abc-jük
-a többi kibervédelem miatt van
-meg ai kommunikáció a jövőben élünk
+
+a sor:
+ア – a
+イ – i
+ウ – u
+エ – e
+オ – o
+
+ka sor:
+カ – ka
+キ – ki
+ク – ku
+ケ – ke
+コ – ko
+
+sa sor:
+サ – sa
+シ – shi
+ス – su
+セ – se
+ソ – so
+
+ta sor:
+タ – ta
+チ – chi
+ツ – tsu
+テ – te
+ト – to
+
+na sor:
+ナ – na
+ニ – ni
+ヌ – nu
+ネ – ne
+ノ – no
+
+ha sor:
+ハ – ha
+ヒ – hi
+フ – fu
+ヘ – he
+ホ – ho
+
+ma sor:
+マ – ma
+ミ – mi
+ム – mu
+メ – me
+モ – mo
+
+ya sor:
+ヤ – ya
+ユ – yu
+ヨ – yo
+
+ra sor:
+ラ – ra
+リ – ri
+ル – ru
+レ – re
+ロ – ro
+
+wa sor:
+ワ – wa
+ヲ – wo (o)
+
+n:
+ン – n
+
