@@ -5,3 +5,8 @@ piper-tts==1.8.0
 
 
 Töltsd le a hivatalos [Windows CPU ZIP-et](https://github.com/VOICEVOX/voicevox/releases/download/0.26.3/voicevox-windows-cpu-0.26.3.zip), csomagold ki például a `D:\\Programok\\VOICEVOX` mappába, majd indítsd onnan a `VOICEVOX.exe`-t. Hagyd futva; a LANGUA ugyanúgy a `127.0.0.1:50021` helyi Engine-t használja. Ellenőrzésként nyisd meg a `http://127.0.0.1:50021/speakers` címet; JSON-listát kell mutatnia.
+
+Az ukrán hanghoz töltsd le a Piper `uk_UA-lada-medium` modell mindkét fájlját:
+[ONNX modell](https://huggingface.co/rhasspy/piper-voices/resolve/main/uk/uk_UA/lada/medium/uk_UA-lada-medium.onnx?download=true) és
+[modellbeállítás](https://huggingface.co/rhasspy/piper-voices/resolve/main/uk/uk_UA/lada/medium/uk_UA-lada-medium.onnx.json?download=true).
+Mentsd őket a `%LOCALAPPDATA%\LANGUA\voices` mappába az eredeti fájlnevekkel. A hang helyben működik; a modell licencét a [modellkártya](https://huggingface.co/rhasspy/piper-voices/tree/main/uk/uk_UA/lada/medium) ismerteti.

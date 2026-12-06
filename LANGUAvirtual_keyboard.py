@@ -43,6 +43,16 @@ MODE_ENGLISH_TO_CHINESE = "Angol → Kínai"
 MODE_CHINESE_TO_ENGLISH = "Kínai → Angol"
 MODE_RUSSIAN_TO_CHINESE = "Orosz → Kínai"
 MODE_CHINESE_TO_RUSSIAN = "Kínai → Orosz"
+MODE_UKRAINIAN_TO_RUSSIAN = "Ukrán → Orosz"
+MODE_RUSSIAN_TO_UKRAINIAN = "Orosz → Ukrán"
+MODE_UKRAINIAN_TO_ENGLISH = "Ukrán → Angol"
+MODE_ENGLISH_TO_UKRAINIAN = "Angol → Ukrán"
+MODE_UKRAINIAN_TO_KATAKANA = "Ukrán → Katakana"
+MODE_KATAKANA_TO_UKRAINIAN = "Katakana → Ukrán"
+MODE_UKRAINIAN_TO_CHINESE = "Ukrán → Kínai (Zhuyin)"
+MODE_CHINESE_TO_UKRAINIAN = "Kínai → Ukrán"
+MODE_HUNGARIAN_TO_UKRAINIAN = "Magyar → Ukrán"
+MODE_UKRAINIAN_TO_HUNGARIAN = "Ukrán → Magyar"
 
 MODES = (
     MODE_HUNGARIAN,
@@ -60,6 +70,16 @@ MODES = (
     MODE_CHINESE_TO_ENGLISH,
     MODE_RUSSIAN_TO_CHINESE,
     MODE_CHINESE_TO_RUSSIAN,
+    MODE_UKRAINIAN_TO_RUSSIAN,
+    MODE_RUSSIAN_TO_UKRAINIAN,
+    MODE_UKRAINIAN_TO_ENGLISH,
+    MODE_ENGLISH_TO_UKRAINIAN,
+    MODE_UKRAINIAN_TO_KATAKANA,
+    MODE_KATAKANA_TO_UKRAINIAN,
+    MODE_UKRAINIAN_TO_CHINESE,
+    MODE_CHINESE_TO_UKRAINIAN,
+    MODE_HUNGARIAN_TO_UKRAINIAN,
+    MODE_UKRAINIAN_TO_HUNGARIAN,
     MODE_LATIN,
     MODE_LATIN_TO_RUSSIAN,
     MODE_RUSSIAN_TO_LATIN,
@@ -70,6 +90,8 @@ JAPANESE_SPEECH_MODES = (
     MODE_KATAKANA_TO_HUNGARIAN,
     MODE_ENGLISH_TO_KATAKANA,
     MODE_KATAKANA_TO_ENGLISH,
+    MODE_UKRAINIAN_TO_KATAKANA,
+    MODE_KATAKANA_TO_UKRAINIAN,
 )
 
 CHINESE_SPEECH_MODES = (
@@ -79,6 +101,8 @@ CHINESE_SPEECH_MODES = (
     MODE_CHINESE_TO_ENGLISH,
     MODE_RUSSIAN_TO_CHINESE,
     MODE_CHINESE_TO_RUSSIAN,
+    MODE_UKRAINIAN_TO_CHINESE,
+    MODE_CHINESE_TO_UKRAINIAN,
 )
 
 LATIN_KEYS = [
@@ -119,6 +143,13 @@ ZHUYIN_KEYS = [
     ["ㄓ", "ㄔ", "ㄕ", "ㄖ", "ㄗ", "ㄘ", "ㄙ"],
     ["ㄚ", "ㄛ", "ㄜ", "ㄝ", "ㄞ", "ㄟ", "ㄠ", "ㄡ"],
     ["ㄢ", "ㄣ", "ㄤ", "ㄥ", "ㄦ", "ㄧ", "ㄨ", "ㄩ"],
+    ["SPACE", "BACKSPACE"],
+]
+
+UKRAINIAN_KEYS = [
+    ["Й", "Ц", "У", "К", "Е", "Н", "Г", "Ш", "Щ", "З", "Х", "Ї"],
+    ["Ф", "І", "В", "А", "П", "Р", "О", "Л", "Д", "Ж", "Є"],
+    ["Я", "Ч", "С", "М", "И", "Т", "Ь", "Б", "Ю", "Ґ"],
     ["SPACE", "BACKSPACE"],
 ]
 
@@ -746,6 +777,128 @@ RUSSIAN_TO_ZHUYIN = {
     "э": "ㄜ", "ю": "ㄩ", "я": "ㄧㄚ",
 }
 
+# Ukrainian alphabet names and their phonetic spellings in each target script.
+UKRAINIAN_SPOKEN_NAMES = {
+    "а": "а", "б": "бе", "в": "ве", "г": "ге", "ґ": "ґе",
+    "д": "де", "е": "е", "є": "є", "ж": "же", "з": "зе",
+    "и": "и", "і": "і", "ї": "ї", "й": "йот", "к": "ка",
+    "л": "ел", "м": "ем", "н": "ен", "о": "о", "п": "пе",
+    "р": "ер", "с": "ес", "т": "те", "у": "у", "ф": "еф",
+    "х": "ха", "ц": "це", "ч": "че", "ш": "ша", "щ": "ща",
+    "ь": "м'який знак", "ю": "ю", "я": "я",
+}
+
+UKRAINIAN_TO_RUSSIAN = {
+    "а": "а", "б": "бэ", "в": "вэ", "г": "гэ", "ґ": "гэ",
+    "д": "дэ", "е": "э", "є": "йэ", "ж": "жэ", "з": "зэ",
+    "и": "ы", "і": "и", "ї": "йи", "й": "йот", "к": "ка",
+    "л": "эль", "м": "эм", "н": "эн", "о": "о", "п": "пэ",
+    "р": "эр", "с": "эс", "т": "тэ", "у": "у", "ф": "эф",
+    "х": "ха", "ц": "цэ", "ч": "че", "ш": "ша", "щ": "ща",
+    "ь": "мягкий знак", "ю": "ю", "я": "я",
+}
+
+RUSSIAN_TO_UKRAINIAN = {
+    "а": "а", "б": "бе", "в": "ве", "г": "ге", "д": "де",
+    "е": "е", "ё": "йо", "ж": "же", "з": "зе", "и": "и",
+    "й": "і коротке", "к": "ка", "л": "ель", "м": "ем",
+    "н": "ен", "о": "о", "п": "пе", "р": "ер", "с": "ес",
+    "т": "те", "у": "у", "ф": "еф", "х": "ха", "ц": "це",
+    "ч": "че", "ш": "ша", "щ": "ща",
+    "ъ": "твердий знак", "ы": "и", "ь": "м'який знак",
+    "э": "е", "ю": "ю", "я": "я",
+}
+
+UKRAINIAN_TO_ENGLISH = {
+    "а": "ah", "б": "beh", "в": "veh", "г": "heh", "ґ": "geh",
+    "д": "deh", "е": "eh", "є": "yeh", "ж": "zheh", "з": "zeh",
+    "и": "y", "і": "ee", "ї": "yee", "й": "yot", "к": "kah",
+    "л": "el", "м": "em", "н": "en", "о": "oh", "п": "peh",
+    "р": "er", "с": "es", "т": "teh", "у": "oo", "ф": "ef",
+    "х": "khah", "ц": "tseh", "ч": "cheh", "ш": "shah",
+    "щ": "shchah", "ь": "soft sign", "ю": "yoo", "я": "yah",
+}
+
+ENGLISH_TO_UKRAINIAN = {
+    "a": "ей", "b": "бі", "c": "сі", "d": "ді", "e": "і",
+    "f": "еф", "g": "джі", "h": "ейч", "i": "ай", "j": "джей",
+    "k": "кей", "l": "ел", "m": "ем", "n": "ен", "o": "оу",
+    "p": "пі", "q": "к'ю", "r": "ар", "s": "ес", "t": "ті",
+    "u": "ю", "v": "ві", "w": "дабл-ю", "x": "екс", "y": "вай",
+    "z": "зі",
+}
+
+UKRAINIAN_TO_KATAKANA = {
+    "а": "アー", "б": "ベー", "в": "ヴェー", "г": "ヘー",
+    "ґ": "ゲー", "д": "デー", "е": "エー", "є": "イェー",
+    "ж": "ジェー", "з": "ゼー", "и": "イー", "і": "イー",
+    "ї": "イー", "й": "ヨート", "к": "カー", "л": "エル",
+    "м": "エム", "н": "エヌ", "о": "オー", "п": "ペー",
+    "р": "エル", "с": "エス", "т": "テー", "у": "ウー",
+    "ф": "エフ", "х": "ハー", "ц": "ツェー", "ч": "チェー",
+    "ш": "シャー", "щ": "シュチャー", "ь": "ミャーキイ ズナーク",
+    "ю": "ユー", "я": "ヤー",
+}
+
+KATAKANA_TO_UKRAINIAN = {
+    "ン": "н", "ワ": "ва", "ヲ": "во", "ラ": "ра", "ヤ": "я",
+    "マ": "ма", "ハ": "ха", "ナ": "на", "タ": "та", "サ": "са",
+    "カ": "ка", "ア": "а", "リ": "рі", "ミ": "мі", "ヒ": "хі",
+    "ニ": "ні", "チ": "чі", "シ": "сі", "キ": "кі", "イ": "і",
+    "ル": "ру", "ユ": "ю", "ム": "му", "フ": "фу", "ヌ": "ну",
+    "ツ": "цу", "ス": "су", "ク": "ку", "ウ": "у", "レ": "ре",
+    "メ": "ме", "ヘ": "хе", "ネ": "не", "テ": "те", "セ": "се",
+    "ケ": "ке", "エ": "е", "ロ": "ро", "ヨ": "йо", "モ": "мо",
+    "ホ": "хо", "ノ": "но", "ト": "то", "ソ": "со", "コ": "ко",
+    "オ": "о",
+}
+
+UKRAINIAN_TO_ZHUYIN = {
+    "а": "ㄚ", "б": "ㄅㄟ", "в": "ㄨㄟ", "г": "ㄏㄜ", "ґ": "ㄍㄜ",
+    "д": "ㄉㄜ", "е": "ㄝ", "є": "ㄧㄝ", "ж": "ㄓㄜ",
+    "з": "ㄗㄜ", "и": "ㄧ", "і": "ㄧ", "ї": "ㄧ",
+    "й": "ㄧㄡㄊ", "к": "ㄎㄚ", "л": "ㄝㄦ", "м": "ㄝㄇ",
+    "н": "ㄝㄋ", "о": "ㄛ", "п": "ㄆㄟ", "р": "ㄝㄦ",
+    "с": "ㄝㄙ", "т": "ㄊㄜ", "у": "ㄨ", "ф": "ㄝㄈ",
+    "х": "ㄏㄚ", "ц": "ㄘㄝ", "ч": "ㄔㄝ", "ш": "ㄕㄚ",
+    "щ": "ㄕㄚ", "ь": "ㄇㄧㄚㄎㄧ ㄗㄋㄚㄎ",
+    "ю": "ㄧㄡ", "я": "ㄧㄚ",
+}
+
+ZHUYIN_TO_UKRAINIAN = {
+    "ㄅ": "б", "ㄆ": "п", "ㄇ": "м", "ㄈ": "ф",
+    "ㄉ": "д", "ㄊ": "т", "ㄋ": "н", "ㄌ": "л",
+    "ㄍ": "г", "ㄎ": "к", "ㄏ": "х", "ㄐ": "цз",
+    "ㄑ": "ч", "ㄒ": "сь", "ㄓ": "чж", "ㄔ": "ч",
+    "ㄕ": "ш", "ㄖ": "ж", "ㄗ": "ц", "ㄘ": "ц", "ㄙ": "с",
+    "ㄚ": "а", "ㄛ": "о", "ㄜ": "е", "ㄝ": "е", "ㄞ": "ай",
+    "ㄟ": "ей", "ㄠ": "ао", "ㄡ": "оу", "ㄢ": "ан",
+    "ㄣ": "ен", "ㄤ": "ан", "ㄥ": "ен", "ㄦ": "ер",
+    "ㄧ": "і", "ㄨ": "у", "ㄩ": "ю",
+}
+
+HUNGARIAN_TO_UKRAINIAN = {
+    "a": "а", "á": "а", "b": "бе", "c": "це", "cs": "че",
+    "d": "де", "dz": "дзе", "dzs": "дже", "e": "е", "é": "е",
+    "f": "еф", "g": "ге", "gy": "дье", "h": "ха", "i": "и",
+    "í": "и", "j": "йе", "k": "ка", "l": "ель", "ly": "йе",
+    "m": "ем", "n": "ен", "ny": "нье", "o": "о", "ó": "о",
+    "ö": "ьо", "ő": "ьо", "p": "пе", "q": "ку", "r": "эр",
+    "s": "ш", "sz": "эс", "t": "те", "ty": "тье", "u": "у",
+    "ú": "у", "ü": "ю", "ű": "ю", "v": "ве", "w": "дабл ве",
+    "x": "икс", "y": "ипсилон", "z": "зе", "zs": "же",
+}
+
+UKRAINIAN_TO_HUNGARIAN = {
+    "а": "á", "б": "bé", "в": "vé", "г": "hé", "ґ": "gé",
+    "д": "dé", "е": "e", "є": "je", "ж": "zsé", "з": "zé",
+    "и": "i", "і": "í", "ї": "jí", "й": "jót", "к": "ká",
+    "л": "el", "м": "em", "н": "en", "о": "ó", "п": "pé",
+    "р": "er", "с": "esz", "т": "té", "у": "ú", "ф": "ef",
+    "х": "há", "ц": "cé", "ч": "csé", "ш": "sá", "щ": "scsá",
+    "ь": "lágy jel", "ю": "jú", "я": "já",
+}
+
 HUNGARIAN_OUTPUT_SPOKEN_NAMES = {
     "'": "kemény jel",
     "ʹ": "lágy jel",
@@ -766,6 +919,7 @@ VOICE_MODELS = {
     "ru": VOICE_DIR / "ru_RU-irina-medium.onnx",
     "en": VOICE_DIR / "en_US-lessac-medium.onnx",
     "zh": VOICE_DIR / "zh_CN-huayan-medium.onnx",
+    "uk": VOICE_DIR / "uk_UA-lada-medium.onnx",
 }
 
 
@@ -1216,29 +1370,45 @@ class VirtualKeyboard:
             widget.destroy()
 
         mode = self.mode.get()
-        if mode in (MODE_RUSSIAN_TO_LATIN, MODE_RUSSIAN_TO_HUNGARIAN):
+        if mode in (
+            MODE_RUSSIAN_TO_LATIN,
+            MODE_RUSSIAN_TO_HUNGARIAN,
+            MODE_RUSSIAN_TO_CHINESE,
+            MODE_RUSSIAN_TO_UKRAINIAN,
+        ):
             layout = RUSSIAN_KEYS
         elif mode in (
             MODE_KATAKANA_TO_HUNGARIAN,
             MODE_KATAKANA_TO_ENGLISH,
+            MODE_KATAKANA_TO_UKRAINIAN,
         ):
             layout = KATAKANA_KEYS
         elif mode in (
             MODE_CHINESE_TO_HUNGARIAN,
             MODE_CHINESE_TO_ENGLISH,
             MODE_CHINESE_TO_RUSSIAN,
+            MODE_CHINESE_TO_UKRAINIAN,
         ):
             layout = ZHUYIN_KEYS
-        elif mode == MODE_RUSSIAN_TO_CHINESE:
-            layout = RUSSIAN_KEYS
-        elif mode in (MODE_KATAKANA_TO_HUNGARIAN, MODE_KATAKANA_TO_ENGLISH):
-            layout = KATAKANA_KEYS
+        elif mode == MODE_ENGLISH_TO_UKRAINIAN:
+            layout = LATIN_KEYS
+        elif mode == MODE_HUNGARIAN_TO_UKRAINIAN:
+            layout = HUNGARIAN_KEYS
+        elif mode in (
+            MODE_UKRAINIAN_TO_RUSSIAN,
+            MODE_UKRAINIAN_TO_ENGLISH,
+            MODE_UKRAINIAN_TO_KATAKANA,
+            MODE_UKRAINIAN_TO_CHINESE,
+            MODE_UKRAINIAN_TO_HUNGARIAN,
+        ):
+            layout = UKRAINIAN_KEYS
         elif mode in (
             MODE_HUNGARIAN,
             MODE_HUNGARIAN_TO_RUSSIAN,
             MODE_HUNGARIAN_TO_ENGLISH,
             MODE_HUNGARIAN_TO_KATAKANA,
             MODE_HUNGARIAN_TO_CHINESE,
+            MODE_HUNGARIAN_TO_UKRAINIAN,
         ):
             layout = HUNGARIAN_KEYS
         else:
@@ -1359,6 +1529,94 @@ class VirtualKeyboard:
             if self.restore_target_focus():
                 self.send_virtual_key(0x08)
             self.speech.speak("törlés", "hu")
+        elif self.mode.get() == MODE_UKRAINIAN_TO_RUSSIAN:
+            letter = key.lower()
+            russian_text = UKRAINIAN_TO_RUSSIAN[letter]
+            self.type_text(
+                russian_text,
+                spoken_text=UKRAINIAN_SPOKEN_NAMES[letter],
+                voice="uk",
+            )
+            self.speech.speak(russian_text, "ru")
+        elif self.mode.get() == MODE_RUSSIAN_TO_UKRAINIAN:
+            letter = key.lower()
+            ukrainian_text = RUSSIAN_TO_UKRAINIAN[letter]
+            self.type_text(
+                ukrainian_text,
+                spoken_text=RUSSIAN_SPOKEN_NAMES[letter],
+                voice="ru",
+            )
+            self.speech.speak(ukrainian_text, "uk")
+        elif self.mode.get() == MODE_UKRAINIAN_TO_ENGLISH:
+            letter = key.lower()
+            english_text = UKRAINIAN_TO_ENGLISH[letter]
+            self.type_text(
+                english_text,
+                spoken_text=UKRAINIAN_SPOKEN_NAMES[letter],
+                voice="uk",
+            )
+            self.speech.speak(english_text, "en")
+        elif self.mode.get() == MODE_ENGLISH_TO_UKRAINIAN:
+            letter = key.lower()
+            ukrainian_text = ENGLISH_TO_UKRAINIAN[letter]
+            self.type_text(
+                ukrainian_text,
+                spoken_text=LATIN_SPOKEN_NAMES[letter],
+                voice="en",
+            )
+            self.speech.speak(ukrainian_text, "uk")
+        elif self.mode.get() == MODE_UKRAINIAN_TO_KATAKANA:
+            letter = key.lower()
+            katakana_text = UKRAINIAN_TO_KATAKANA[letter]
+            self.type_text(
+                katakana_text,
+                spoken_text=UKRAINIAN_SPOKEN_NAMES[letter],
+                voice="uk",
+            )
+            self.speech.speak(katakana_text, "ja")
+        elif self.mode.get() == MODE_KATAKANA_TO_UKRAINIAN:
+            ukrainian_text = KATAKANA_TO_UKRAINIAN[key]
+            self.type_text(
+                ukrainian_text,
+                spoken_text=key,
+                voice="ja",
+            )
+            self.speech.speak(ukrainian_text, "uk")
+        elif self.mode.get() == MODE_UKRAINIAN_TO_CHINESE:
+            letter = key.lower()
+            zhuyin_text = UKRAINIAN_TO_ZHUYIN[letter]
+            self.type_text(
+                zhuyin_text,
+                spoken_text=UKRAINIAN_SPOKEN_NAMES[letter],
+                voice="uk",
+            )
+            self.speech.speak(zhuyin_text, "zh")
+        elif self.mode.get() == MODE_CHINESE_TO_UKRAINIAN:
+            ukrainian_text = ZHUYIN_TO_UKRAINIAN[key]
+            self.type_text(
+                ukrainian_text,
+                spoken_text=key,
+                voice="zh",
+            )
+            self.speech.speak(ukrainian_text, "uk")
+        elif self.mode.get() == MODE_HUNGARIAN_TO_UKRAINIAN:
+            letter = key.lower()
+            ukrainian_text = HUNGARIAN_TO_UKRAINIAN[letter]
+            self.type_text(
+                ukrainian_text,
+                spoken_text=HUNGARIAN_SPOKEN_NAMES[letter],
+                voice="hu",
+            )
+            self.speech.speak(ukrainian_text, "uk")
+        elif self.mode.get() == MODE_UKRAINIAN_TO_HUNGARIAN:
+            letter = key.lower()
+            hungarian_text = UKRAINIAN_TO_HUNGARIAN[letter]
+            self.type_text(
+                hungarian_text,
+                spoken_text=UKRAINIAN_SPOKEN_NAMES[letter],
+                voice="uk",
+            )
+            self.speech.speak(hungarian_text, "hu")
         elif self.mode.get() == MODE_HUNGARIAN:
             letter = key.lower()
             self.type_text(
